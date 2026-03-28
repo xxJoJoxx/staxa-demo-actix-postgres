@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ contact.name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>{{ contact.name }}</h1>
+        <div class="header-actions">
+            <a href="/contacts/{{ contact.id }}/edit" class="btn btn-primary">Edit</a>
+            <form method="POST" action="/contacts/{{ contact.id }}/delete" class="inline-form"
+                  onsubmit="return confirm('Delete this contact?')">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    {% if flash_message %}
+    <div class="flash flash-{{ flash_type }}">
+        {{ flash_message }}
+    </div>
+    {% endif %}
+
+    <dl class="detail-list">
+        <dt>Name</dt>
+        <dd>{{ contact.name }}</dd>
+
+        <dt>Email</dt>
+        <dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd>
+
+        <dt>Phone</dt>
+        <dd>{{ contact.phone | default(value="—") }}</dd>
+
+        <dt>Notes</dt>
+        <dd>{{ contact.notes | default(value="—") }}</dd>
+
+        <dt>Created</dt>
+        <dd>{{ contact.created_at | default(value="—") }}</dd>
+
+        <dt>Updated</dt>
+        <dd>{{ contact.updated_at | default(value="—") }}</dd>
+    </dl>
+
+    <a href="/" class="btn">&larr; Back to list</a>
+</div>
+{% endblock content %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{% if editing %}Edit Contact{% else %}New Contact{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{% if editing %}Edit Contact{% else %}New Contact{% endif %}</h1>
+
+    {% if errors | length > 0 %}
+    <div class="flash flash-error">
+        <ul>
+            {% for error in errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% if editing %}/contacts/{{ contact_id }}/edit{% else %}/contacts{% endif %}" class="contact-form">
+        <div class="form-group">
+            <label for="name">Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" value="{{ form_name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" value="{{ form_email }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" value="{{ form_phone }}">
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="4">{{ form_notes }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{% if editing %}Update Contact{% else %}Create Contact{% endif %}</button>
+            <a href="{% if editing %}/contacts/{{ contact_id }}{% else %}/{% endif %}" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock content %}

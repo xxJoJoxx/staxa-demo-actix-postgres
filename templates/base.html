@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Contact Manager{% endblock %} — Staxa Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">Contact Manager</a>
+            <span class="badge">Actix Web + PostgreSQL</span>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock content %}
+    </main>
+    <footer>
+        <p>Staxa Demo &mdash; Actix Web 4 &bull; Rust &bull; PostgreSQL 16</p>
+    </footer>
+</body>
+</html>
